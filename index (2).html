@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work×Study | FPT University Student Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#ff8a1f;--ad:#c2510a;--sheet:#fbf7ef;--ink:#1c1240;--mute:#625a78;--card:#fff;--line:#e6dcc9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--sheet:#151030;--ink:#f3ecdc;--mute:#b5acca;--card:#201945;--line:#372e66}:root:not([data-theme="light"]) .num,:root:not([data-theme="light"]) .tx{color:var(--ac)}}
+:root[data-theme="dark"]{--sheet:#151030;--ink:#f3ecdc;--mute:#b5acca;--card:#201945;--line:#372e66}
+:root[data-theme="dark"] .num,:root[data-theme="dark"] .tx{color:var(--ac)}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{height:100%;margin:0;overflow:hidden;background:#1c1240;color:#fff;font:400 14px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.bg{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#150c38 0%,#38186b 42%,#b8417a 76%,#ff8a1f 100%)}
+.bg::after{content:"";position:absolute;inset:0;background:#0e0828;opacity:0;transition:opacity .5s;pointer-events:none}
+.bg.dim::after{opacity:.62}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:bl 3s infinite}
+.clock{position:absolute;right:3vw;top:50%;width:min(62vw,700px);transform:translate(calc(var(--mx,0)*-26px),calc(-50% + var(--my,0)*-18px));opacity:.14;transition:transform .3s}
+.hand{transform-origin:100px 100px;animation:spin var(--d) linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lay{position:absolute;left:0;bottom:0;width:200%;height:var(--h);animation:slide var(--s) linear infinite}
+.lay svg{width:100%;height:100%;display:block}
+@keyframes slide{to{transform:translateX(-50%)}}
+.w{fill:#ffd166;animation:bl 5s infinite}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.08}}
+.road{position:absolute;left:0;right:0;bottom:0;height:5vh;background:#0a0620}
+.road::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed #ffffff30}
+.bus{position:absolute;bottom:calc(5vh - 6px);left:0;width:230px;animation:drive 18s linear infinite}
+@keyframes drive{from{transform:translateX(-300px)}to{transform:translateX(calc(100vw + 300px))}}
+#start{position:fixed;inset:0;padding-top:env(safe-area-inset-top,0px);transition:opacity .4s,transform .4s;--ac:#ff8a1f}
+#start.off{opacity:0;transform:scale(1.04);pointer-events:none}
+.logo{position:absolute;left:3vw;top:calc(env(safe-area-inset-top,0px) + 3vh);transform:rotate(-5deg);animation:drop .8s backwards}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-5deg)}}
+.logo b{display:block;font:italic 400 clamp(46px,7vw,100px)/.95 Anton;transform:skewX(-8deg);text-shadow:4px 4px 0 var(--ac)}
+.logo i{color:var(--ac);text-shadow:none}
+.logo span{font:italic 700 15px 'Barlow Condensed';letter-spacing:.28em;color:#ffd9a8}
+.top{position:absolute;right:3vw;top:calc(env(safe-area-inset-top,0px) + 3vh + 56px);max-width:min(560px,46vw);text-align:right}
+.top em{display:inline-block;font:700 14px 'Barlow Condensed';letter-spacing:.2em;background:var(--ac);color:#1c1240;padding:3px 14px;transform:skewX(-14deg)}
+.top p{margin:10px 0;font:600 18px/1.25 'Barlow Condensed';text-shadow:0 2px 8px #000a}
+#snd,#mus{background:#0d0826d9;border:1px solid #ffffff55;padding:8px 20px;font:700 17px 'Barlow Condensed';letter-spacing:.12em;transform:skewX(-12deg)}
+#menu{position:absolute;left:7vw;top:50%;transform:translateY(-46%);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.mi{font:italic 400 clamp(30px,5.2vw,64px)/1.1 Anton;text-transform:uppercase;padding:4px 44px 4px 22px;transform:skewX(-8deg);text-shadow:3px 3px 0 var(--c);transition:transform .25s;animation:inr .5s calc(var(--i)*90ms + .3s) backwards}
+.mi:nth-child(even){margin-left:16px}
+@keyframes inr{from{opacity:0;transform:translateX(-60px) skewX(-8deg)}}
+.mi.sel{background:#fbf7ef;color:#1c1240;text-shadow:none;box-shadow:inset 0 -6px 0 var(--c);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%);transform:skewX(-8deg) translateX(24px) scale(1.06)}
+.info{position:absolute;left:0;bottom:calc(env(safe-area-inset-bottom,0px) + 4vh);background:#0d0826;padding:12px 34px 12px 3vw;border-left:6px solid var(--ac);clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%);max-width:min(500px,72vw)}
+.info small{display:block;font:700 13px 'Barlow Condensed';letter-spacing:.2em;color:#ffd166}
+.keys{position:absolute;right:3vw;bottom:calc(env(safe-area-inset-bottom,0px) + 4vh);display:grid;gap:6px;justify-items:end;font:700 15px 'Barlow Condensed';letter-spacing:.18em;color:#b9a8ff}
+.keys kbd{font:700 14px 'Barlow Condensed';border:1px solid #6be2ff;color:#6be2ff;padding:1px 8px;margin-right:8px}
+.page{position:fixed;inset:0;display:flex;padding:calc(env(safe-area-inset-top,0px) + 76px) 3vw 3vh;visibility:hidden;transition:visibility 0s .5s}
+.page.open{visibility:visible;transition:none}
+.back{position:fixed;left:3vw;top:calc(env(safe-area-inset-top,0px) + 14px);width:54px;height:54px;background:#0d0826;border:1px solid var(--ac);color:var(--ac);font-size:22px;z-index:5;clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+.side{width:27%;min-width:270px;flex:none;background:#140c33f2;border-left:6px solid var(--ac);clip-path:polygon(0 0,100% 0,94% 100%,0 100%);padding:26px 44px 20px 24px;display:flex;flex-direction:column;gap:14px;overflow:auto;transform:translateX(-120%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.sheet{flex:1;min-width:0;background:var(--sheet);color:var(--ink);overflow:auto;padding:26px 34px 44px;clip-path:polygon(22px 0,100% 0,100% 100%,0 100%);transform:translateX(120%);transition:transform .5s cubic-bezier(.2,.8,.2,1);scrollbar-color:var(--ac) transparent;scrollbar-width:thin}
+.open .side,.open .sheet{transform:none}
+.tag{align-self:flex-start;font:700 14px 'Barlow Condensed';letter-spacing:.18em;background:var(--ac);color:#140c33;padding:2px 12px;transform:skewX(-14deg)}
+.side h1{margin:0;font:400 clamp(36px,4.2vw,58px)/.98 Anton;text-transform:uppercase}
+.side h3{margin:0;font:700 17px 'Barlow Condensed';letter-spacing:.14em;color:var(--ac);text-transform:uppercase}
+.side p{margin:0;color:#d8d0ee}
+.box{border-left:3px solid var(--ac);background:#ffffff12;padding:8px 14px}
+.box small{display:block;font:700 12px 'Barlow Condensed';letter-spacing:.16em;color:#a99ed0}
+.box b{font:700 20px 'Barlow Condensed'}
+.mem{display:block;width:100%;text-align:left;padding:8px 14px;background:#ffffff0f;border-left:3px solid transparent;margin-bottom:6px}
+.mem.on{background:#fbf7ef;color:#1c1240;border-color:var(--ac)}
+.mem b{display:block;font:700 17px 'Barlow Condensed'}
+.mem small{font:600 12px 'Barlow Condensed';letter-spacing:.08em;color:var(--ac)}
+.mem.on small{color:#c2410c}
+.esc{margin-top:auto;font:700 12px 'Barlow Condensed';letter-spacing:.2em;color:#8f84b8;border-top:1px solid #ffffff22;padding-top:10px}
+h2{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 0 16px;padding-bottom:8px;border-bottom:3px solid var(--ink);font:400 clamp(26px,3.2vw,42px)/1 Anton;text-transform:uppercase}
+h2 .chip{font:700 14px 'Barlow Condensed';letter-spacing:.12em;background:var(--ink);color:var(--sheet);padding:4px 12px;transform:skewX(-12deg);white-space:nowrap}
+h4{margin:28px 0 10px;font:400 24px Anton;text-transform:uppercase}
+.q{background:#1c1240;color:#fff;border-left:8px solid #ffd166;padding:20px 26px;clip-path:polygon(0 0,100% 0,98% 100%,0 100%)}
+.q small{font:700 14px 'Barlow Condensed';letter-spacing:.2em;color:#ffd166}
+.q p{margin:6px 0 0;font:700 clamp(18px,2vw,26px)/1.3 'Barlow Condensed'}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--ac);padding:16px 18px;box-shadow:0 6px 18px #1c124016}
+.c.l{border-top:1px solid var(--line);border-left:5px solid var(--ac)}
+.c p{margin:4px 0 0}
+.num{font:400 clamp(40px,5vw,64px)/1 Anton;color:var(--ad)}
+.tx{color:var(--ad);font-weight:700}
+.src{font-size:12px;font-style:italic;color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{padding:7px 14px;border:1px solid var(--ink);font:700 15px 'Barlow Condensed';letter-spacing:.06em;text-transform:uppercase}
+.tabs button.on{background:var(--ac);border-color:var(--ac);color:#140c33}
+.ex{border:2px solid var(--ink);padding:18px;background:var(--card)}
+.bar{display:grid;grid-template-columns:minmax(120px,30%) 1fr 84px;align-items:center;gap:12px;margin:10px 0}
+.bar b{font:700 16px 'Barlow Condensed';text-transform:uppercase}
+.bar u{display:block;height:22px;background:var(--line);position:relative;overflow:hidden;text-decoration:none}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--ac),var(--ad));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar i.ph{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 12px);border:2px dashed var(--mute)}
+.st{display:inline-block;font:700 13px 'Barlow Condensed';letter-spacing:.14em;padding:3px 12px;transform:skewX(-12deg);color:#fff}
+.DONE{background:#0f9d6b}.ACTIVE{background:#0b62c4;animation:pulse 1.6s infinite}.PLANNED{background:#6b6485}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #0b62c444}}
+.tl{display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:center;padding:12px 16px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ac)}
+.tl b{font:400 20px Anton}
+table{width:100%;border-collapse:collapse}
+th{background:#1c1240;color:#fff;text-align:left;font:700 14px 'Barlow Condensed';letter-spacing:.12em;padding:10px 12px;text-transform:uppercase}
+td{padding:10px 12px;border-bottom:1px solid var(--line)}
+.stack{display:flex;height:26px;margin-top:12px}.stack i{display:block}
+details{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ac);margin-bottom:10px}
+summary{cursor:pointer;padding:12px 16px;font:400 18px Anton;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px}
+textarea{width:100%;min-height:110px;border:0;border-top:1px solid var(--line);background:transparent;color:inherit;font:inherit;padding:12px 16px;resize:vertical}
+.wc{font:700 14px 'Barlow Condensed';letter-spacing:.06em;color:#c2410c;text-transform:none}.wc.ok{color:#0f7a54}
+.btn{background:var(--ink);color:var(--sheet);padding:9px 20px;font:700 15px 'Barlow Condensed';letter-spacing:.14em;transform:skewX(-12deg)}
+ol{padding-left:20px}
+@media(max-width:800px){.page{flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 70px) 10px 10px}.side{width:100%;min-width:0;clip-path:none;max-height:34%;padding:14px 16px}.side h1{font-size:32px}.sheet{padding:18px;clip-path:none}.prog{margin:-18px -18px 16px}.side::before{display:none}.keys,.top,#pv,.bub{display:none}.mi{font-size:34px}.bar{grid-template-columns:1fr 70px}.bar u{grid-column:1/-1;grid-row:2}.tl{grid-template-columns:56px 1fr}.tl .st{grid-column:2}}
+#pv{position:absolute;right:6vw;top:50%;width:min(34vw,430px);z-index:1;transform:translate(calc(var(--mx,0)*14px),calc(-50% + var(--my,0)*10px))}
+.pv{padding:26px 30px 26px 40px;background:#0d0826d9;border-right:8px solid var(--ac);clip-path:polygon(7% 0,100% 0,100% 100%,0 100%,0 14%);animation:pvin .5s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(6px)}
+@keyframes pvin{from{opacity:0;transform:translateX(50px) skewX(-6deg)}}
+.pv b{display:block;font:italic 400 clamp(90px,13vw,190px)/.85 Anton;color:transparent;-webkit-text-stroke:3px var(--ac)}
+.pv h3{margin:8px 0 4px;font:400 clamp(24px,2.6vw,36px) Anton;text-transform:uppercase}
+.pv p{margin:0 0 14px;color:#d8d0ee}
+.pv em{display:inline-block;font:700 15px 'Barlow Condensed';font-style:normal;letter-spacing:.14em;background:var(--ac);color:#140c33;padding:3px 14px;transform:skewX(-12deg)}
+#glow{position:absolute;inset:0;background:radial-gradient(440px circle at var(--gx,60%) var(--gy,40%),#ffb86b33,transparent 70%);pointer-events:none}
+.mi{position:relative;overflow:hidden}
+.mi.sel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ff8a1f66 50%,transparent 70%);transform:translateX(-120%);animation:shine 2.4s infinite}
+@keyframes shine{to{transform:translateX(120%)}}
+.meteor{position:absolute;width:140px;height:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;animation:met 7s infinite}
+@keyframes met{0%{opacity:0;transform:translate(0,0) rotate(-30deg)}3%{opacity:1}12%,100%{opacity:0;transform:translate(-460px,265px) rotate(-30deg)}}
+.ember{position:absolute;bottom:5vh;width:4px;height:4px;border-radius:50%;background:#ffb86b;box-shadow:0 0 8px #ff8a1f;opacity:0;animation:rise var(--d) linear infinite}
+@keyframes rise{10%{opacity:.9}100%{opacity:0;transform:translate(var(--x),-60vh)}}
+.wipe{position:fixed;inset:0;z-index:9;pointer-events:none;background:var(--wc,#ff8a1f);clip-path:polygon(0 0,0 0,-30% 100%,-30% 100%)}
+.wipe.go{animation:wipe .75s cubic-bezier(.7,0,.3,1)}
+@keyframes wipe{0%{clip-path:polygon(0 0,0 0,-30% 100%,-30% 100%)}45%{clip-path:polygon(0 0,130% 0,100% 100%,-30% 100%)}100%{clip-path:polygon(130% 0,130% 0,100% 100%,100% 100%)}}
+.sheet>*{animation:up .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--k,0)*70ms + .35s)}
+.sheet>.prog{animation:none}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.prog{position:sticky;top:0;z-index:3;height:5px;margin:-26px -34px 22px;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--ac)}
+.c{transition:transform .2s ease,box-shadow .2s}
+.side{position:relative;isolation:isolate}
+.side::before{content:attr(data-n);position:absolute;left:12px;bottom:46px;z-index:-1;font:italic 400 180px/1 Anton;color:transparent;-webkit-text-stroke:2px var(--ac);opacity:.3;pointer-events:none}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;text-align:center;padding:20px;background:radial-gradient(circle at 50% 40%,#3a1a6e,#120a2e 70%);clip-path:circle(150% at 50% 50%);transition:clip-path 1s cubic-bezier(.7,0,.3,1)}
+#intro.out{clip-path:circle(0 at 50% 50%)}
+#intro b{display:block;font:italic 400 clamp(110px,22vw,280px)/.9 Anton;color:transparent;-webkit-text-stroke:3px #ff8a1f;filter:drop-shadow(0 0 26px #ff8a1f99)}
+#intro h1{margin:0;font:400 clamp(24px,4vw,46px) Anton;text-transform:uppercase;letter-spacing:.04em}
+#intro p{color:#cfc4ee;margin:8px 0 16px}
+#intro .dots{width:min(620px,86vw);margin:0 auto 20px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 22px}
+.pills span{font:700 16px 'Barlow Condensed';letter-spacing:.1em;border:1px solid #ffffff44;padding:4px 14px;transform:skewX(-12deg);animation:up .6s backwards}
+.pills span:nth-child(2){animation-delay:.2s}.pills span:nth-child(3){animation-delay:.4s}
+.go{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.go button{padding:12px 28px;font:700 18px 'Barlow Condensed';letter-spacing:.14em;text-transform:uppercase;background:#ff8a1f;color:#140c33;transform:skewX(-12deg);transition:transform .2s}
+.go button:hover{transform:skewX(-12deg) scale(1.07)}
+.go .alt{background:none;color:#fff;border:1px solid #ffffff77}
+.dots{display:grid;grid-template-columns:repeat(17,1fr);gap:8px;max-width:620px}
+.dots i{aspect-ratio:1;border-radius:50%;animation:pop .5s cubic-bezier(.3,1.6,.5,1) backwards}
+.dots .w{background:var(--ac,#ff8a1f);box-shadow:0 0 10px var(--ac,#ff8a1f)}.dots .n{background:#2ec4b6}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+.ctl{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:3vw;z-index:7;display:flex;gap:8px}
+#mus.off{animation:pu2 1.8s infinite}
+@keyframes pu2{50%{box-shadow:0 0 0 7px #ffd16655}}
+.logo b{animation:gl 7s infinite}
+@keyframes gl{0%,91%,100%{text-shadow:4px 4px 0 var(--ac)}93%{text-shadow:-7px 0 #0ff,7px 0 #f0f;transform:skewX(-8deg) translateX(4px)}96%{text-shadow:7px 0 #0ff,-7px 0 #f0f;transform:skewX(-8deg) translateX(-4px)}}
+.spk{position:fixed;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);pointer-events:none;z-index:30;animation:spk .7s forwards}
+@keyframes spk{to{opacity:0;transform:translateY(-18px) scale(.2)}}
+.rip{position:fixed;width:12px;height:12px;margin:-6px;border:2px solid #fff;border-radius:50%;pointer-events:none;z-index:30;animation:rip .7s forwards}
+@keyframes rip{to{transform:scale(7);opacity:0}}
+.moon{position:absolute;left:46%;top:9%;width:min(11vw,130px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7e0,#ffd9a8 60%,#e8a76a);box-shadow:0 0 60px 20px #ffd9a855,0 0 160px 60px #ff8a1f22;animation:moon 12s ease-in-out infinite alternate}
+@keyframes moon{to{transform:translateY(14px)}}
+.aur{position:absolute;width:60vw;height:40vh;border-radius:50%;filter:blur(70px);opacity:.32;mix-blend-mode:screen;animation:au 16s ease-in-out infinite alternate}
+@keyframes au{to{transform:translate(12vw,6vh) scale(1.25)}}
+.bub{position:absolute;width:var(--s);height:var(--s);border-radius:50%;display:grid;place-content:center;text-align:center;border:1.5px solid #ffffff55;background:radial-gradient(circle at 30% 30%,#ffffff33,#ffffff08);box-shadow:inset 0 0 20px #ffffff22,0 0 26px #ff8a1f33;animation:flt var(--d) ease-in-out infinite alternate}
+.bub b{font:400 calc(var(--s)*.3) Anton}
+.bub small{font:700 11px 'Barlow Condensed';letter-spacing:.08em;color:#ffd9a8;text-transform:uppercase}
+@keyframes flt{from{transform:translate(0,0)}to{transform:translate(var(--x),var(--y))}}
+#eq{position:fixed;left:0;bottom:5vh;width:100%;height:90px;pointer-events:none;transition:opacity .5s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div class="bg" id="bg"></div>
+<canvas id="eq"></canvas>
+<main id="start">
+ <div class="logo"><b>WORK<i>×</i>STUDY</b><span>FPT UNIVERSITY STUDENT RESEARCH</span></div>
+ <div class="top"><em>SURVEY 20–29 NOV 2026</em><p>How do FPT University students gain from, and struggle with, balancing part-time jobs and studies?</p></div>
+ <div id="glow"></div><div id="pv" aria-hidden="true"></div>
+ <nav id="menu" aria-label="Pages"></nav>
+ <div class="info"><small id="it"></small><span id="id"></span></div>
+ <div class="keys"><div><kbd>MOUSE</kbd>HOVER + CLICK</div><div><kbd>W/S or ↑↓</kbd>NAVIGATE</div><div><kbd>ENTER/SPACE</kbd>SELECT</div></div>
+</main>
+<section class="page" id="pg"></section>
+<div class="wipe" id="wp"></div>
+<div class="ctl"><button id="mus" class="off">♪ MUSIC: OFF</button><button id="snd">SOUND: OFF</button></div>
+<div id="intro"><b id="n51">0</b><h1>students answered</h1><p>Work×Study · FPT University · 20–29 November 2026</p><div id="dd"></div><div class="pills"><span>35 work part-time</span><span>69% have a job</span><span>60%+ often tired or stressed</span></div><div class="go"><button id="g1">Start with music</button><button id="g2" class="alt">Start silent</button></div></div>
+<audio id="au" loop preload="none" src="nhac.mp3"></audio>
+<script>
+const A=[['#ff8a1f','#c2510a'],['#2ec4b6','#0b7f75'],['#a6d608','#4f6b00'],['#ff4f81','#c4164b'],['#3aa0ff','#0b62c4']];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const QN='How do FPT University students gain from, and struggle with, balancing part-time jobs and studies?';
+const SRC='<p class="src">Source: Authors’ survey of 51 FPT University students, 20–29 November 2026. Hatched bars = data still to add.</p>';
+const M=[1,2,3,4].map(i=>({n:'[Member '+i+' name]',id:'[Student ID]',r:i==1?'[Team leader]':'[Role]',t:['[Responsibility 1]','[Responsibility 2]','[Responsibility 3]']}));
+const Q=[
+{k:'Who answered',d:[['Work part-time',69,'35 · 69%'],['Do not work',31,'16 · 31%']],dn:1},
+{k:'Work hours per week',d:[['[Range 1]'],['[Range 2]'],['[Range 3]'],['[Range 4]']]},
+{k:'Biggest challenges',d:[['Poor time management',29],['Physical and mental fatigue',27],['Lack of study time',22],['Other challenges']]},
+{k:'Effects on studies',d:[['Less study time'],['Missed classes'],['Lower results'],['No effect']]},
+{k:'Tired or stressed',d:[['Often / very often',60,'60%+'],['Sometimes'],['Rarely / never']]}];
+const R=[['A. Introduction',100,150,'Combining a part-time job with university study is common among students, but it can come at a cost. This project surveyed 51 FPT University students to find out what benefits and challenges they experience. [Add context and your research question.]'],
+['B. Method',100,150,'We ran an online survey from 20 to 29 November 2026. Of the 51 respondents, 35 (69%) work part-time and 16 do not. [Describe the questionnaire and consent.]'],
+['C. Findings',250,300,'The most common challenges were poor time management (29%), physical and mental fatigue (27%) and lack of study time (22%). More than 60% of students feel tired or stressed often or very often. [Add work hours, effects on results and benefits.]'],
+['D. Interpretation',200,250,'[Explain what the findings mean and compare them with the literature.]'],
+['E. Conclusion',100,150,'[Answer the research question and summarise your recommendations.]']];
+const T=[['Week 1','Choose the topic, form the team, write the research question','DONE'],['Week 2','Draft the questionnaire and consent statement','DONE'],['Week 3','Run the online survey, 20–29 November 2026','DONE'],['Week 4','Clean the data, build charts and tables','DONE'],['Week 5','Write the analytical report and references','ACTIVE'],['Week 6','Record the podcast and prepare slides','PLANNED'],['Week 7','Present live and answer questions','PLANNED']];
+const box=(a,b)=>`<div class="box"><small>${a}</small><b>${b}</b></div>`;
+const cu=(v,s,l,p)=>`<div class="c"><div class="num cu" data-v="${v}" data-s="${s}">0</div><b>${l}</b><p>${p}</p></div>`;
+const mem=i=>{const m=M[i];return `<div class="c l" style="display:flex;gap:18px;flex-wrap:wrap"><div style="width:140px"><div style="height:176px;background:repeating-linear-gradient(135deg,var(--line) 0 10px,transparent 10px 20px);display:grid;place-items:center;color:var(--mute);border-bottom:4px solid var(--ac)">Photo</div><div style="background:#d7263d;color:#fff;font:700 15px 'Barlow Condensed';letter-spacing:.12em;text-align:center">${m.id}</div></div><div style="flex:1;min-width:220px"><div style="font:400 28px Anton;text-transform:uppercase">${m.n}</div><span class="st DONE" style="background:#1c1240">${m.r}</span><div class="g" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${m.t.map(t=>`<div>▪ ${t}</div>`).join('')}</div></div></div>`};
+const P=[
+{t:'The Question',st:'Overview and authors',d:'Research question, key figures and the 4 member profiles',
+side:()=>`<h3>The team</h3><div>${M.map((m,i)=>`<button class="mem${i?'':' on'}" onclick="mm(${i})"><b>${m.n}</b><small>${m.id} · ${m.r}</small></button>`).join('')}</div>`,
+sheet:()=>`<h2>Investigation scope<span class="chip">SURVEY n = 51</span></h2><div class="q"><small>CENTRAL RESEARCH QUESTION</small><p>“${QN}”</p></div>
+<h4>Key figures</h4><div class="g">${cu(51,'','students','answered the online survey')}${cu(35,'','work part-time','16 do not')}${cu(69,'%','have a job','of the students in the survey')}${cu(60,'%+','feel tired or stressed','often or very often')}</div>
+<h4>51 students, one dot each</h4>${dots()}<p class="src">Amber = work part-time (35). Teal = do not work part-time (16).</p><h4>Meet the team</h4><div id="mc">${mem(0)}</div>
+<h4>Why it matters at FPT University</h4><div class="c l"><p>[Describe what you noticed on campus before the survey: classmates working shifts, missed classes, tired students.]</p></div>`},
+{t:'How We Asked',st:'Research design',d:'Who we surveyed, how the questionnaire changed, ethics and limits',
+side:()=>box('Sample size','51 students')+box('Method','Online survey')+box('Survey dates','20–29 Nov 2026')+box('Ethics','[Consent statement]'),
+sheet:()=>`<h2>Research design<span class="chip">ONLINE SURVEY</span></h2>
+<div class="g"><div class="c l"><b>Working students</b><div class="num">35</div><p>Currently have a part-time job (69%).</p></div><div class="c l" style="border-left-color:#1c1240"><b>Non-working students</b><div class="num" style="color:var(--ink)">16</div><p>No part-time job (31%).</p></div></div>
+<div class="stack"><i style="flex:35;background:var(--ac)"></i><i style="flex:16;background:#1c1240"></i></div>
+<h4>How the questionnaire changed</h4><div class="g"><div class="c" style="border-top-color:#ff4f81"><b class="tx">Draft 1 [edit with your real draft]</b><ol><li>Do you have a part-time job?</li><li>Is working hard for students?</li><li>Should the school help?</li></ol><p class="src">Weakness: too general; yes/no answers hide the reasons. [Edit]</p></div>
+<div class="c" style="border-top-color:#0f9d6b"><b class="tx">Final questionnaire</b><ol><li>Work hours per week</li><li>Biggest challenges</li><li>Effects on study time, classes and results</li><li>How often you feel tired or stressed</li><li>Benefits of part-time work</li></ol><p class="src">Improvement: structured answers that can be counted. [Edit]</p></div></div>
+<h4>Limitations</h4><div class="c l"><p>Self-reported answers, a small sample of 51, and one university only. [Add more.]</p></div>`},
+{t:'What We Found',st:'Results and benefits',d:'Interactive charts for every survey question, plus the benefits of working',
+side:()=>box('Sample','51 students')+box('Work part-time','35 (69%)')+box('Top challenge','Time management 29%')+gauge,
+sheet:()=>`<h2>Results<span class="chip">n = 51</span></h2><div class="g">${cu(69,'%','have a part-time job','35 of 51 students')}${cu(60,'%+','feel tired or stressed','often or very often')}${cu(29,'%','poor time management','the most common challenge')}</div>
+<h4>Question explorer</h4><div class="ex"><div class="tabs">${Q.map((q,i)=>`<button onclick="chart(${i})">${q.k}</button>`).join('')}</div><div id="ch"></div></div>
+<h4>Benefits of part-time work</h4><div class="g">${[1,2,3,4].map(i=>`<div class="c"><div class="num">${i}</div><b>[Benefit ${i}]</b><p>[What students said, with the % if you have it.]</p></div>`).join('')}</div>`},
+{t:'What It Means',st:'Conclusions and report',d:'Analytical report A–E with word counters, recommendations and references',
+side:()=>`<p>Write and check the report here, then copy it out.</p>`+box('Target length','800–1,000 words [edit]'),
+sheet:()=>`<h2>Conclusions and report<span class="chip">EDITABLE</span></h2>
+${R.map(r=>`<details open><summary><span>${r[0]}</span><span class="wc"></span></summary><textarea data-lo="${r[1]}" data-hi="${r[2]}" oninput="wc(this)">${r[3]}</textarea></details>`).join('')}
+<button class="btn" id="cp" onclick="cp()">Copy full report</button>
+<h4>Recommendations</h4><div class="g"><div class="c"><b>For students</b><p>[Suggested: protect fixed study blocks in your weekly plan.]</p></div><div class="c"><b>For the university</b><p>[Suggested: time-management support and flexible deadlines for working students.]</p></div></div>
+<h4>References (APA)</h4><ol><li>[Author, A. (Year). Title. Publisher.]</li><li>[Author, B. (Year). Title. Journal, volume(issue), pages.]</li></ol>`},
+{t:'Behind the Survey',st:'Diary and logs',d:'Weekly timeline and who did what',
+side:()=>`<p>How the project moved from idea to published report, and each member’s share of the work.</p>`+box('Now','Week 5'),
+sheet:()=>`<h2>Production process<span class="chip">EDIT STATUS</span></h2>
+${T.map(t=>`<div class="tl"><b>${t[0]}</b><span>${t[1]}</span><span class="st ${t[2]}">${t[2]}</span></div>`).join('')}
+<h4>Contribution log</h4><table><tr><th>Member</th><th>ID</th><th>Role</th><th>Share</th><th>Focus</th></tr>${M.map(m=>`<tr><td>${m.n}</td><td>${m.id}</td><td>${m.r}</td><td class="tx">25%</td><td>[Main deliverable]</td></tr>`).join('')}</table>
+<div class="stack">${A.slice(0,4).map(a=>`<i style="flex:1;background:${a[0]}"></i>`).join('')}</div>`}];
+const F=['51 students · 4 members','Online survey · 20–29 Nov 2026','69% work part-time','Report A–E · live word count','7-week timeline · 4 members'];
+let sel=0,open=null,snd=0,ac,rs=7,busy=0;
+function wipe(c){whoosh();const w=$('#wp');w.style.setProperty('--wc',c);w.classList.remove('go');void w.offsetWidth;w.classList.add('go')}
+const rnd=()=>(rs=rs*16807%2147483647)/2147483647;
+function sky(c,a,b,win){let x=0,o='';while(x<1600){const w=Math.min(60+rnd()*70|0,1600-x),h=a+rnd()*(b-a);o+=`<rect x="${x}" y="${300-h}" width="${w}" height="${h}" fill="${c}"/>`;if(win)for(let wx=x+10;wx<x+w-14;wx+=18)for(let wy=300-h+14;wy<290;wy+=22)if(rnd()<.26)o+=`<rect class="w" style="animation-delay:${rnd()*6|0}s" x="${wx}" y="${wy}" width="8" height="11"/>`;x+=w+(rnd()*8|0)}const id='t'+c.slice(1);return `<svg viewBox="0 0 3200 300" preserveAspectRatio="none"><g id="${id}">${o}</g><use href="#${id}" x="1600"/></svg>`}
+const clock=`<svg class="clock" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="2"><circle cx="100" cy="100" r="96"/>${[...Array(12)].map((_,i)=>`<line x1="100" y1="8" x2="100" y2="${i%3?16:24}" transform="rotate(${i*30} 100 100)"/>`).join('')}<g class="hand" style="--d:120s"><line x1="100" y1="100" x2="100" y2="52" stroke-width="5"/></g><g class="hand" style="--d:14s"><line x1="100" y1="100" x2="100" y2="24"/></g><circle cx="100" cy="100" r="5" fill="#fff"/></svg>`;
+const bus=`<svg class="bus" viewBox="0 0 240 90"><rect x="4" y="10" width="230" height="58" rx="14" fill="#ff8a1f"/>${[0,1,2,3,4].map(i=>`<rect x="${18+i*42}" y="22" width="30" height="22" rx="4" fill="#ffe7b8"/>`).join('')}<rect x="4" y="52" width="230" height="6" fill="#c2510a"/><circle cx="52" cy="70" r="13" fill="#0d0826"/><circle cx="184" cy="70" r="13" fill="#0d0826"/></svg>`;
+$('#bg').innerHTML=[...Array(45)].map(()=>`<i class="star" style="left:${rnd()*100}%;top:${rnd()*45}%;animation-delay:${rnd()*4}s"></i>`).join('')+clock
++`<div class="lay" style="--h:44vh;--s:110s">${sky('#2b1760',90,240,0)}</div><div class="lay" style="--h:34vh;--s:60s">${sky('#1b0f43',70,200,1)}</div><div class="lay" style="--h:24vh;--s:32s">${sky('#0f0830',60,190,1)}</div><div class="road"></div>`+bus;
+$('#bg').insertAdjacentHTML('afterbegin',`<i class="aur" style="left:-10vw;top:4vh;background:#7a3cff"></i><i class="aur" style="right:-12vw;top:22vh;background:#ff4f81;animation-delay:-8s"></i><i class="moon"></i>`+[['69%','have a job',56,12,110,'-2s'],['60%+','tired or stressed',70,66,120,'-5s'],['29%','time management',84,24,96,'-7s'],['27%','fatigue',50,74,92,'-3s'],['22%','study time',90,62,88,'-9s'],['51','students',60,36,84,'-4s']].map(([a,b,x,y,s,dl])=>`<div class="bub" style="left:${x}%;top:${y}%;--s:${s}px;--d:${9+s/12|0}s;--x:${(rnd()-.5)*50|0}px;--y:${-20-rnd()*40|0}px;animation-delay:${dl}"><b>${a}</b><small>${b}</small></div>`).join(''));
+$('#bg').insertAdjacentHTML('beforeend',[...Array(20)].map(()=>`<i class="ember" style="left:${rnd()*100}%;--d:${6+rnd()*7|0}s;--x:${(rnd()-.5)*140|0}px;animation-delay:${rnd()*8|0}s"></i>`).join('')+[0,1,2].map(i=>`<i class="meteor" style="right:${rnd()*60}%;top:${rnd()*25}%;animation-delay:${i*2.6+rnd()*2}s"></i>`).join(''));
+$('#menu').innerHTML=P.map((p,i)=>`<button class="mi" style="--i:${i};--c:${A[i][0]}" onmouseenter="pick(${i})" onfocus="pick(${i})" onclick="openP(${i})">${p.t}</button>`).join('');
+const AU=$('#au');AU.volume=.6;let aurl;
+function aload(){}
+let vh=0;function vis(){if(vh||!/^https?:/.test(location.protocol))return;vh=1;try{const c=ctx(),n=c.createMediaElementSource(AU);an=c.createAnalyser();an.fftSize=128;n.connect(an);an.connect(c.destination)}catch(e){an=null}}
+let mg,mb,an,mus=0,tm,nt=0,st=0;
+const gauge=`<svg viewBox="0 0 200 112" style="width:100%"><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#ffffff22" stroke-width="16" stroke-linecap="round"/><path id="gp" d="M20 100A80 80 0 0 1 180 100" fill="none" style="stroke:var(--ac);transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><text x="100" y="92" text-anchor="middle" fill="#fff" style="font:400 30px Anton">60%+</text><text x="100" y="108" text-anchor="middle" fill="#a99ed0" style="font:700 9px 'Barlow Condensed';letter-spacing:.14em">OFTEN TIRED OR STRESSED</text></svg>`;
+const dots=()=>`<div class="dots">${[...Array(51)].map((_,k)=>`<i class="${k<35?'w':'n'}" style="animation-delay:${k*30+300}ms"></i>`).join('')}</div>`;
+const mf=m=>440*Math.pow(2,(m-69)/12),CH=[[57,60,64,67],[53,57,60,64],[55,59,60,64],[55,59,62,64]],BS=[45,41,48,43];
+function ctx(){ac=ac||new AudioContext();if(ac.state==='suspended')ac.resume();return ac}
+function note(f,t,d,y,v,a,o){const s=ac.createOscillator(),g=ac.createGain();s.type=y;s.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(g);g.connect(o);s.start(t);s.stop(t+d+.1)}
+function blip(f=600){if(!snd)return;try{const c=ctx(),t=c.currentTime;note(f,t,.18,'triangle',.07,.005,c.destination);note(f*2,t,.12,'sine',.03,.005,c.destination)}catch(e){}}
+function chime(){if(!snd)return;try{const c=ctx(),t=c.currentTime;[72,76,79,84].forEach((m,i)=>note(mf(m),t+i*.07,1.2,'sine',.06,.005,c.destination))}catch(e){}}
+function whoosh(){if(!snd)return;try{const c=ctx(),n=c.sampleRate*.7|0,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0),t=c.currentTime;for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='bandpass';f.Q.value=2;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(3500,t+.35);f.frequency.exponentialRampToValueAtTime(400,t+.7);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.3);g.gain.linearRampToValueAtTime(0,t+.7);s.connect(f);f.connect(g);g.connect(c.destination);s.start(t)}catch(e){}}
+function mset(){const c=ctx();mg=c.createGain();mg.gain.value=0;mg.connect(c.destination);an=c.createAnalyser();an.fftSize=128;mg.connect(an);const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=2200;f.connect(mg);const d=c.createDelay(1),fb=c.createGain();d.delayTime.value=.46;fb.gain.value=.4;d.connect(fb);fb.connect(d);d.connect(f);mb=c.createGain();mb.connect(f);mb.connect(d);
+const n=c.sampleRate*2,b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource(),bp=c.createBiquadFilter(),ng=c.createGain();s.buffer=b;s.loop=true;bp.type='bandpass';bp.frequency.value=700;ng.gain.value=.012;s.connect(bp);bp.connect(ng);ng.connect(mg);s.start()}
+function sched(){while(nt<ac.currentTime+.8){const k=(st>>4)%4,s=st&15,ch=CH[k];if(!s){ch.forEach(m=>{note(mf(m),nt,10,'triangle',.05,2.5,mb);note(mf(m)*1.004,nt,10,'sine',.04,2.5,mb)});note(mf(BS[k]),nt,9,'sine',.16,.8,mb)}if(Math.random()<.55)note(mf(ch[Math.random()*4|0]+12),nt,1.6,'sine',.07,.01,mb);if(s%4==2&&Math.random()<.4)note(mf(ch[Math.random()*4|0]+24),nt,1.2,'triangle',.03,.01,mb);st++;nt+=.6}}
+function tmus(){mus=!mus;const b=$('#mus'),set=()=>{b.textContent='♪ MUSIC: '+(mus?'ON':'OFF');b.classList.toggle('off',!mus)};set();if(mus){try{aload();vis();const p=AU.play();if(p&&p.catch)p.catch(x=>{console.warn(x);mus=0;set()})}catch(x){console.warn(x);mus=0;set()}}else AU.pause()}
+function scr(el){const t=el.textContent,ch='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&';let n=0;const iv=setInterval(()=>{el.textContent=[...t].map((c,i)=>c===' '||i<n?c:ch[Math.random()*ch.length|0]).join('');n+=.5;if(n>t.length){el.textContent=t;clearInterval(iv)}},35)}
+$('#mus').onclick=()=>{tmus();blip(760)};
+$('#snd').onclick=()=>{snd=!snd;$('#snd').textContent='SOUND: '+(snd?'ON':'OFF');blip(880)};
+function pick(i){if(open!==null)return;const ch=i!==sel||!$('#pv').children.length;if(i!==sel)blip(520+i*60);sel=i;$$('.mi').forEach((b,j)=>b.classList.toggle('sel',j==i));$('#it').textContent='PAGE 0'+(i+1)+' // NAVIGATION TARGET';$('#id').textContent=P[i].d;$('#start').style.setProperty('--ac',A[i][0]);if(ch)$('#pv').innerHTML=`<div class="pv"><b>0${i+1}</b><h3>${P[i].t}</h3><p>${P[i].st}</p><em>${F[i]}</em></div>`}
+function openP(i){if(open!==null)return;open=i;busy=1;chime();wipe(A[i][0]);setTimeout(()=>showP(i),330)}
+function showP(i){const p=P[i],a=A[i],pg=$('#pg');pg.style.cssText=`--ac:${a[0]};--ad:${a[1]}`;
+pg.innerHTML=`<button class="back" id="bk" aria-label="Back to menu">◀</button><aside class="side" data-n="0${i+1}"><span class="tag">WORK×STUDY // PAGE 0${i+1}</span><h1>${p.t}</h1><h3>${p.st}</h3>${p.side()}<div class="esc">ESC: RETURN TO MENU</div></aside><article class="sheet"><div class="prog"><i></i></div>${p.sheet()}</article>`;
+$('#bk').onclick=back;void pg.offsetWidth;pg.classList.add('open');$('#start').classList.add('off');$('#bg').classList.add('dim');
+$$('.cu').forEach(e=>{const v=+e.dataset.v,s=e.dataset.s;let t0;const f=t=>{t0=t0||t;const k=Math.min((t-t0)/900,1);e.textContent=Math.round(v*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+if(i==2)chart(0);if(i==3)$$('textarea').forEach(wc);const sh=$('.sheet');$$('.sheet>*').forEach((e,k)=>e.style.setProperty('--k',k));sh.onscroll=()=>{$('.prog i').style.width=(sh.scrollTop/Math.max(1,sh.scrollHeight-sh.clientHeight)*100)+'%'};scr($('.side h1'));if(i==2)setTimeout(()=>{const g=$('#gp');if(g)g.style.strokeDashoffset=40},600);busy=0}
+function back(){if(open===null||busy)return;busy=1;blip(420);wipe(A[open][0]);setTimeout(()=>{$('#pg').classList.remove('open');$('#start').classList.remove('off');$('#bg').classList.remove('dim');open=null;busy=0},330)}
+function mm(i){$$('.mem').forEach((e,j)=>e.classList.toggle('on',j==i));$('#mc').innerHTML=mem(i);blip(700)}
+function chart(k){$$('.tabs button').forEach((b,j)=>b.classList.toggle('on',j==k));const q=Q[k];
+const dn=q.dn?`<svg width="130" height="130" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" style="stroke:var(--line)" stroke-width="16"/><circle id="dn" cx="60" cy="60" r="52" fill="none" style="stroke:var(--ac);transition:stroke-dasharray 1s" stroke-width="16" stroke-dasharray="0 327" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" style="fill:var(--ink);font:400 24px Anton">69%</text></svg>`:'';
+$('#ch').innerHTML=`<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center">${dn}<div style="flex:1;min-width:260px">${q.d.map(([l,v,t])=>`<div class="bar"><b>${l}</b><u><i class="${v==null?'ph':''}" data-w="${v==null?40:v}%"></i></u><span>${t||(v==null?'[XX]%':v+'%')}</span></div>`).join('')}</div></div>${SRC}`;
+requestAnimationFrame(()=>requestAnimationFrame(()=>{$$('.bar i').forEach(e=>e.style.width=e.dataset.w);const d=$('#dn');if(d)d.style.strokeDasharray='224 327'}));blip(640)}
+function wc(t){const n=t.value.split(/\s+/).filter(Boolean).length,s=t.previousElementSibling.querySelector('.wc');s.textContent=n+' words · target '+t.dataset.lo+'–'+t.dataset.hi;s.className='wc'+(n>=+t.dataset.lo&&n<=+t.dataset.hi?' ok':'')}
+function cp(){const x=$$('details').map(d=>d.querySelector('summary span').textContent+'\n'+d.querySelector('textarea').value).join('\n\n'),b=$('#cp'),f=m=>{b.textContent=m;setTimeout(()=>b.textContent='Copy full report',1600)};
+Promise.resolve().then(()=>navigator.clipboard.writeText(x)).then(()=>f('Copied'),()=>f('Copy failed: select the text manually'))}
+addEventListener('keydown',e=>{const k=e.key;if($('#intro')){if(k==='Enter')$('#g1').click();return}if(e.target.tagName==='TEXTAREA'&&k!=='Escape')return;const dn=['ArrowDown','s','S'].includes(k),up=['ArrowUp','w','W'].includes(k);
+if(open===null){if(dn){e.preventDefault();pick((sel+1)%5)}else if(up){e.preventDefault();pick((sel+4)%5)}else if(k==='Enter'||k===' '){e.preventDefault();openP(sel)}}
+else{if(k==='Escape')back();else if(open===0&&(dn||up)){e.preventDefault();const n=$$('.mem'),c=n.findIndex(x=>x.classList.contains('on'));mm((c+(dn?1:3))%4)}}});
+addEventListener('mousemove',e=>{const d=document.documentElement.style;d.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));d.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3));$('#glow').style.cssText=`--gx:${e.clientX}px;--gy:${e.clientY}px`;
+const c=e.target.closest?e.target.closest('.sheet .c'):null;if(c){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-3px)`;c.style.boxShadow='0 14px 30px #1c124033'}
+$$('.c[style*=perspective]').forEach(o=>{if(o!==c){o.style.transform='';o.style.boxShadow=''}})});
+let lx=0,ly=0;addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-lx,e.clientY-ly)<26)return;lx=e.clientX;ly=e.clientY;const s=document.createElement('i');s.className='spk';s.style.cssText=`left:${lx}px;top:${ly}px;--c:${A[open===null?sel:open][0]}`;document.body.appendChild(s);setTimeout(()=>s.remove(),700)});
+addEventListener('pointerdown',e=>{if(ac&&ac.state==='suspended')ac.resume();const r=document.createElement('i');r.className='rip';r.style.cssText=`left:${e.clientX}px;top:${e.clientY}px`;document.body.appendChild(r);setTimeout(()=>r.remove(),700)});
+(function(){const n=$('#n51');let t0;$('#dd').innerHTML=dots();const f=t=>{t0=t0||t;const k=Math.min((t-t0)/1800,1);n.textContent=Math.round(51*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+const go=m=>{snd=1;$('#snd').textContent='SOUND: ON';if(m)tmus();whoosh();$('#intro').classList.add('out');setTimeout(()=>$('#intro').remove(),1000)};$('#g1').onclick=()=>go(1);$('#g2').onclick=()=>go(0)})();
+function eq(){requestAnimationFrame(eq);const cv=$('#eq'),x=cv.getContext('2d');if(cv.width!==innerWidth)cv.width=innerWidth;cv.height=90;x.clearRect(0,0,cv.width,90);cv.style.opacity=open===null?1:.2;const n=56,w=cv.width/n,d=new Uint8Array(64);if(an&&mus)an.getByteFrequencyData(d);x.fillStyle=A[open===null?sel:open][0];x.globalAlpha=.55;for(let i=0;i<n;i++){const j=Math.abs(i-n/2)*.25|0,v=mus?(an?Math.min(1,d[j]/190):.35+.3*Math.abs(Math.sin(Date.now()/260+i*.7))):.05+.04*Math.sin(Date.now()/500+i/3);x.fillRect(i*w+2,90-Math.max(3,v*84),w-4,Math.max(3,v*84))}}
+eq();
+pick(0);
+</script></body></html>
